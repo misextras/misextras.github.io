@@ -36,6 +36,7 @@ textarea{min-height:64px;resize:vertical}
 @media(max-width:480px){.row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;cursor:pointer}
+#mdesp[aria-invalid=true],#mant[aria-invalid=true]{border-color:#dc2626}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn{min-height:44px;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600}
 .pri{background:var(--acc);color:#fff}
@@ -139,6 +140,12 @@ function misxBtn(){const m=document.querySelector('meta[name="theme-color"]');if
 <div id="bcuanto">
 <label style="margin-top:12px">¿Cuánto tiempo se quedó?</label>
 <div class="seg" id="cuantos" role="group" aria-label="Cuánto"></div>
+<label style="margin-top:10px">¿Otra cantidad? Escríbala aquí</label>
+<div class="row">
+ <div><label for="mdesp">Horas después de su salida</label><input type="text" id="mdesp" inputmode="decimal" autocomplete="off" placeholder="Ej.: 6 o 5,5"></div>
+ <div><label for="mant">Horas antes de su entrada</label><input type="text" id="mant" inputmode="decimal" autocomplete="off" placeholder="Ej.: 3"></div>
+</div>
+<p class="note" id="mhint" style="margin:4px 0 0">Use coma para las medias horas: 5,5 son cinco horas y media; 0,25 son quince minutos.</p>
 </div>
 <div id="bhor">
 <label style="margin-top:12px" id="lhor">Horario</label>
@@ -303,7 +310,7 @@ const segs=(id,L,cur)=>$(id).innerHTML=L.map(([v,t])=>`<button type="button" dat
 function cuantoAct(){const H=dur($("ini").value,$("fin").value),a=mins($("ini").value),b=mins($("fin").value);if(a===mins(cfg.hfin))return H;if(b===mins(cfg.hini))return-H;return null}
 function pintar(){const t=$("tipo").value;segs("tipos",TIPOS,t);$("tdesc").textContent=TDESC[t]||"";
  const usaJor=t==="extra"||t==="desc";$("bjor").hidden=!usaJor;if(usaJor)segs("jors",JORS,$("jor").value||jorCfg());
- $("bcuanto").hidden=t!=="extra";if(t==="extra")segs("cuantos",CUANTOS,cuantoAct());
+ $("bcuanto").hidden=t!=="extra";if(t==="extra"){const ca=cuantoAct();segs("cuantos",CUANTOS,ca);const fo=document.activeElement&&document.activeElement.id;if(fo!=="mdesp"&&fo!=="mant"){const enChip=CUANTOS.some(([v])=>+v===ca);$("mdesp").value=ca>0&&!enChip?nh(ca):"";$("mant").value=ca<0&&!enChip?nh(-ca):""}}
  $("bhor").hidden=!CONHOR(t);$("bdesc").hidden=t!=="desc";if(t==="desc")segs("mdescs",MDESCS,$("mdesc").value);
  $("lhor").textContent=t==="extra"?"Tiempo extra: desde – hasta":"Horario completo que trabajó";
  $("lhint").textContent=t==="extra"?`Su horario normal es de ${hora(mins(cfg.hini))} a ${hora(mins(cfg.hfin))}. Si se quedó, «Desde» es su hora de salida normal.`:t==="cambio"?"Ejemplo: de 10 p. m. a 6 a. m. es jornada nocturna (6 h): las 2 h de más son extra.":"";
@@ -355,6 +362,8 @@ async function gcfg(msg){tarifas();pintar();prev();lista();try{await store?.cfg(
 const clic=(id,fn)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b){fn(b.dataset.v);pintar();prev()}});
 clic("tipos",v=>{$("tipo").value=v;fijarTipo(v)});
 clic("jors",v=>{$("jor").value=v});
+const numH=x=>{x=String(x||"").trim().replace(",",".");if(!x)return 0;const n=+x;return isFinite(n)&&n>0?Math.min(n,16):NaN};
+for(const [id,sg] of [["mdesp",1],["mant",-1]])$(id).addEventListener("input",()=>{const h=numH($(id).value);$(id).setAttribute("aria-invalid",String(Number.isNaN(h)));if(!h)return;$(id==="mdesp"?"mant":"mdesp").value="";const m=Math.round(h*60);if(sg>0){$("ini").value=cfg.hfin;$("fin").value=hhmm(mins(cfg.hfin)+m)}else{$("fin").value=cfg.hini;$("ini").value=hhmm(mins(cfg.hini)-m)}});
 clic("cuantos",v=>{v=+v;if(v>0){$("ini").value=cfg.hfin;$("fin").value=hhmm(mins(cfg.hfin)+v*60)}else{$("fin").value=cfg.hini;$("ini").value=hhmm(mins(cfg.hini)+v*60)}});
 clic("mdescs",v=>{$("mdesc").value=v});
 clic("mots",v=>{$("mot").value=$("mot").value===v?"":v});
