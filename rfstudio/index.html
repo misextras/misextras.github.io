@@ -37,6 +37,7 @@ header.sc{border-color:var(--line);background:rgba(10,11,14,.82)}
 .mark{width:36px;height:36px;border-radius:9px;background:#16181d;border:1px solid #2a2e36;display:grid;place-items:center;flex:none}
 .mark .lg{width:100%;height:100%;display:block}
 .sp{flex:1}
+.nw{white-space:nowrap}
 .wm{font-weight:600;font-size:16px;letter-spacing:.16em}.wm i{font-style:normal;font-weight:300;color:var(--mut);margin-left:.35em}
 .mus{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(20,23,29,.7);color:var(--mut);font:600 13px Inter,sans-serif;cursor:pointer;transition:color .3s,border-color .3s}
 .mus.on{color:var(--ink);border-color:#3a3f49}
@@ -119,7 +120,7 @@ h2{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:700}
 .autorc .mark{width:80px;height:80px;border-radius:20px}
 .kick{margin:0;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
 footer{border-top:1px solid var(--line);margin-top:24px;padding:26px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer .wrap{display:flex;flex-direction:column;gap:10px;padding-right:76px}
 footer b{color:var(--ink);font-weight:600}
 
 /* ventanas */
@@ -177,7 +178,7 @@ dialog[open]::backdrop{animation:fade .4s ease}
 </div></header>
 
 <div class="hero"><div class="wrap">
- <p class="by up"><span class="mark"><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><path d="M66 20H20v60h60V34" fill="none" stroke="#f4f4f5" stroke-width="3.5"/><path d="M72 20h8v8" fill="none" stroke="#ef4444" stroke-width="3.5"/><path d="M33.501708984375 61.0H36.645263671875V53.013671875H41.318115234375C41.360595703125 53.013671875 41.417236328125 53.013671875 41.459716796875 53.013671875L45.665283203125 61.0H49.205322265625L44.645751953125 52.48974609375C47.279541015625 51.541015625 48.879638671875 49.4169921875 48.879638671875 46.4716796875C48.879638671875 42.43603515625 46.047607421875 39.9013671875 41.530517578125 39.9013671875H33.501708984375ZM36.645263671875 50.33740234375V42.6201171875H41.388916015625C44.107666015625 42.6201171875 45.778564453125 44.0927734375 45.778564453125 46.4716796875C45.778564453125 48.8505859375 44.121826171875 50.33740234375 41.403076171875 50.33740234375ZM54.009033203125 61.0H57.152587890625V51.69677734375H66.937255859375V48.97802734375H57.152587890625V42.66259765625H67.744384765625V39.9013671875H54.009033203125Z" fill="#f4f4f5"/></svg></span><span>Creadas por <b>Roney Fernández Arróliga</b></span></p>
+ <p class="by up"><span class="mark"><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><path d="M66 20H20v60h60V34" fill="none" stroke="#f4f4f5" stroke-width="3.5"/><path d="M72 20h8v8" fill="none" stroke="#ef4444" stroke-width="3.5"/><path d="M33.501708984375 61.0H36.645263671875V53.013671875H41.318115234375C41.360595703125 53.013671875 41.417236328125 53.013671875 41.459716796875 53.013671875L45.665283203125 61.0H49.205322265625L44.645751953125 52.48974609375C47.279541015625 51.541015625 48.879638671875 49.4169921875 48.879638671875 46.4716796875C48.879638671875 42.43603515625 46.047607421875 39.9013671875 41.530517578125 39.9013671875H33.501708984375ZM36.645263671875 50.33740234375V42.6201171875H41.388916015625C44.107666015625 42.6201171875 45.778564453125 44.0927734375 45.778564453125 46.4716796875C45.778564453125 48.8505859375 44.121826171875 50.33740234375 41.403076171875 50.33740234375ZM54.009033203125 61.0H57.152587890625V51.69677734375H66.937255859375V48.97802734375H57.152587890625V42.66259765625H67.744384765625V39.9013671875H54.009033203125Z" fill="#f4f4f5"/></svg></span><span>Creadas por <b class="nw">Roney Fernández Arróliga</b></span></p>
  <h1 class="up" style="animation-delay:.08s">Apps, juegos y utilidades <em>hechas en Costa Rica</em></h1>
  <p class="lead up" style="animation-delay:.16s">Para Android o iPhone. Sin anuncios y sin pedirle sus datos.</p>
  <div class="tabs up" id="tabs" role="group" aria-label="Filtrar" style="animation-delay:.24s"><span class="ind" id="ind"></span></div>
@@ -249,7 +250,7 @@ dialog[open]::backdrop{animation:fade .4s ease}
 </main>
 
 <a class="fab" href="https://wa.me/50685178422?text=Hola%20Roney%2C%20le%20escribo%20desde%20RF%20Studio." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Roney Fernández Arróliga"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3Zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 9.9 10 5.1 16 5.1s10.9 4.8 10.9 10.7S22 26.4 16 26.4Zm6-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.9 8.9 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4Z"/></svg></a>
-<footer><div class="wrap"><span><b>RF Studio</b> · Todas las apps son creadas por <b>Roney Fernández Arróliga</b></span><span><a href="https://wa.me/50685178422?text=Hola%20Roney%2C%20le%20escribo%20desde%20RF%20Studio." target="_blank" rel="noopener" style="color:#4ade80;text-decoration:none">WhatsApp +506 8517 8422</a> · <a href="mailto:roney.fernandez@hotmail.com?subject=RF%20Studio" style="color:inherit">roney.fernandez@hotmail.com</a> · Limón, Costa Rica · <span id="anio"></span></span></div></footer>
+<footer><div class="wrap"><span><b>RF Studio</b> · Todas las apps son creadas por <b class="nw">Roney Fernández Arróliga</b></span><span><a href="https://wa.me/50685178422?text=Hola%20Roney%2C%20le%20escribo%20desde%20RF%20Studio." target="_blank" rel="noopener" style="color:#4ade80;text-decoration:none"><span class="nw">WhatsApp +506 8517 8422</span></a> · <a href="mailto:roney.fernandez@hotmail.com?subject=RF%20Studio" style="color:inherit">roney.fernandez@hotmail.com</a> · <span class="nw">Limón, Costa Rica · <span id="anio"></span></span></span></div></footer>
 
 <dialog id="ios"><div class="ios">
  <button class="x" data-close aria-label="Cerrar">×</button>
@@ -315,7 +316,7 @@ function moveInd(){const b=$("tabs").querySelector('[aria-pressed=true]');if(!b)
 function setTab(v){filtro=v;$("tabs").querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));moveInd();pinta()}
 
 function cardApp(a){const i=APPS.indexOf(a);return `<div class="slide"><article class="card">
- <div class="top"><img class="ico" src="${esc(a.icono)}" alt="" width="62" height="62"><div><p class="name">${esc(a.nombre)}</p><p class="meta">${esc(a.sub)} · v${esc(a.version)}</p><p class="autor">Por Roney Fernández Arróliga</p></div></div>
+ <div class="top"><img class="ico" src="${esc(a.icono)}" alt="" width="62" height="62"><div><p class="name">${esc(a.nombre)}</p><p class="meta">${esc(a.sub)} · v${esc(a.version)}</p><p class="autor">Por <span class="nw">Roney Fernández Arróliga</span></p></div></div>
  <p class="desc">${esc(a.desc)}</p>
  ${a.nota?`<p class="note">${esc(a.nota)}</p>`:""}
  <div class="acts">
