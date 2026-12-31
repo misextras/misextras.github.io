@@ -120,7 +120,7 @@ h2{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:700}
 .autorc .mark{width:80px;height:80px;border-radius:20px}
 .kick{margin:0;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
 footer{border-top:1px solid var(--line);margin-top:24px;padding:26px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px}
-footer .wrap{display:flex;flex-direction:column;gap:10px;padding-right:76px}
+footer .wrap{display:flex;flex-direction:column;gap:10px;padding-right:0}
 footer b{color:var(--ink);font-weight:600}
 
 /* ventanas */
@@ -145,10 +145,6 @@ dialog[open]::backdrop{animation:fade .4s ease}
 .btn.mail{flex-direction:row;flex-wrap:wrap;padding:12px 18px;font-size:16px}
 .btn.mail .num{flex-basis:100%;text-align:center;font-size:13px;font-weight:500;color:var(--mut);margin-top:-2px;overflow-wrap:anywhere}
 .btn.wa .num{flex-basis:100%;text-align:center;font-size:13px;font-weight:500;opacity:.8;margin-top:-2px}
-.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.45);animation:fabin .7s var(--ease) 1.2s both;transition:transform .2s var(--ease)}
-.fab svg{width:30px;height:30px}
-.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pulse 2.6s ease-out 2s infinite}
-.fab:active{transform:scale(.92)}
 @keyframes fabin{from{opacity:0;transform:scale(.4) translateY(30px)}}
 @keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
 @media(max-width:560px){.contc{flex-direction:column;align-items:stretch}.btn.wa,.cbtns{min-width:0}}
@@ -249,7 +245,6 @@ dialog[open]::backdrop{animation:fade .4s ease}
  </section>
 </main>
 
-<a class="fab" href="https://wa.me/50685178422?text=Hola%20Roney%2C%20le%20escribo%20desde%20RF%20Studio." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Roney Fernández Arróliga"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3Zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 9.9 10 5.1 16 5.1s10.9 4.8 10.9 10.7S22 26.4 16 26.4Zm6-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.9 8.9 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4Z"/></svg></a>
 <footer><div class="wrap"><span><b>RF Studio</b> · Todas las apps son creadas por <b class="nw">Roney Fernández Arróliga</b></span><span><a href="https://wa.me/50685178422?text=Hola%20Roney%2C%20le%20escribo%20desde%20RF%20Studio." target="_blank" rel="noopener" style="color:#4ade80;text-decoration:none"><span class="nw">WhatsApp +506 8517 8422</span></a> · <a href="mailto:roney.fernandez@hotmail.com?subject=RF%20Studio" style="color:inherit">roney.fernandez@hotmail.com</a> · <span class="nw">Limón, Costa Rica · <span id="anio"></span></span></span></div></footer>
 
 <dialog id="ios"><div class="ios">
