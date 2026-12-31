@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0a0b0e">
 <meta property="og:title" content="RF Studio · Roney Fernández Arróliga">
 <meta property="og:description" content="Apps, juegos y utilidades creadas en Costa Rica.">
-<meta property="og:image" content="img/rf-512.png">
-<link rel="icon" href="img/rf-192.png">
+<meta property="og:image" content="https://misextras.github.io/rfstudio/img/og.png">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml"><link rel="icon" href="img/rf-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/rf-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,8 +34,10 @@ header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdr
 header.sc{border-color:var(--line);background:rgba(10,11,14,.82)}
 .bar{display:flex;align-items:center;gap:12px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em}
-.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(150deg,var(--red),var(--red2));display:grid;place-items:center;font:800 14px/1 Inter,sans-serif;letter-spacing:-.04em;color:#fff;box-shadow:0 6px 18px rgba(239,68,68,.3)}
+.mark{width:36px;height:36px;border-radius:9px;background:#16181d;border:1px solid #2a2e36;display:grid;place-items:center;flex:none}
+.mark .lg{width:100%;height:100%;display:block}
 .sp{flex:1}
+.wm{font-weight:600;font-size:16px;letter-spacing:.16em}.wm i{font-style:normal;font-weight:300;color:var(--mut);margin-left:.35em}
 .mus{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(20,23,29,.7);color:var(--mut);font:600 13px Inter,sans-serif;cursor:pointer;transition:color .3s,border-color .3s}
 .mus.on{color:var(--ink);border-color:#3a3f49}
 .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
@@ -48,7 +50,7 @@ header.sc{border-color:var(--line);background:rgba(10,11,14,.82)}
 .hero{padding:64px 0 26px}
 .by{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:5px 14px 5px 5px;border:1px solid var(--line);border-radius:999px;background:rgba(20,23,29,.7);font-size:14.5px;color:#c9ccd2}
 .by b{color:var(--ink);font-weight:600}
-.by .mark{width:26px;height:26px;border-radius:50%;font-size:11px;box-shadow:none}
+.by .mark{width:28px;height:28px;border-radius:50%}
 .hero h1{font-size:clamp(36px,8.5vw,64px);line-height:1.02;letter-spacing:-.035em;margin:0 0 16px;font-weight:800}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,#f87171,#ef4444 40%,#fca5a5);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s ease-in-out infinite}
 @keyframes shine{50%{background-position:100% 0}}
@@ -114,7 +116,7 @@ h2{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:700}
 .how h3{margin:0;font-size:17px}
 .small{color:var(--mut);font-size:14px;margin:0}
 .autorc{flex-direction:row;align-items:center;gap:20px;padding:24px;background:linear-gradient(135deg,rgba(239,68,68,.14),var(--card) 60%)}
-.autorc .mark{width:78px;height:78px;border-radius:24px;font-size:30px;flex:none}
+.autorc .mark{width:80px;height:80px;border-radius:20px}
 .kick{margin:0;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
 footer{border-top:1px solid var(--line);margin-top:24px;padding:26px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
@@ -169,13 +171,13 @@ dialog[open]::backdrop{animation:fade .4s ease}
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header id="hdr"><div class="wrap bar">
- <a class="logo" href="#"><span class="mark">RF</span>RF Studio</a>
+ <a class="logo" href="#"><span class="mark"><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><path d="M66 20H20v60h60V34" fill="none" stroke="#f4f4f5" stroke-width="3.5"/><path d="M72 20h8v8" fill="none" stroke="#ef4444" stroke-width="3.5"/><path d="M33.501708984375 61.0H36.645263671875V53.013671875H41.318115234375C41.360595703125 53.013671875 41.417236328125 53.013671875 41.459716796875 53.013671875L45.665283203125 61.0H49.205322265625L44.645751953125 52.48974609375C47.279541015625 51.541015625 48.879638671875 49.4169921875 48.879638671875 46.4716796875C48.879638671875 42.43603515625 46.047607421875 39.9013671875 41.530517578125 39.9013671875H33.501708984375ZM36.645263671875 50.33740234375V42.6201171875H41.388916015625C44.107666015625 42.6201171875 45.778564453125 44.0927734375 45.778564453125 46.4716796875C45.778564453125 48.8505859375 44.121826171875 50.33740234375 41.403076171875 50.33740234375ZM54.009033203125 61.0H57.152587890625V51.69677734375H66.937255859375V48.97802734375H57.152587890625V42.66259765625H67.744384765625V39.9013671875H54.009033203125Z" fill="#f4f4f5"/></svg></span><span class="wm">RF<i>STUDIO</i></span></a>
  <span class="sp"></span>
  <button class="mus" id="mus" type="button" aria-pressed="false" aria-label="Música de fondo"><span aria-hidden="true" style="font-size:16px;line-height:1">♪</span><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><span class="t" id="must">Música</span></button>
 </div></header>
 
 <div class="hero"><div class="wrap">
- <p class="by up"><span class="mark">RF</span>Creadas por <b>Roney Fernández Arróliga</b></p>
+ <p class="by up"><span class="mark"><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><path d="M66 20H20v60h60V34" fill="none" stroke="#f4f4f5" stroke-width="3.5"/><path d="M72 20h8v8" fill="none" stroke="#ef4444" stroke-width="3.5"/><path d="M33.501708984375 61.0H36.645263671875V53.013671875H41.318115234375C41.360595703125 53.013671875 41.417236328125 53.013671875 41.459716796875 53.013671875L45.665283203125 61.0H49.205322265625L44.645751953125 52.48974609375C47.279541015625 51.541015625 48.879638671875 49.4169921875 48.879638671875 46.4716796875C48.879638671875 42.43603515625 46.047607421875 39.9013671875 41.530517578125 39.9013671875H33.501708984375ZM36.645263671875 50.33740234375V42.6201171875H41.388916015625C44.107666015625 42.6201171875 45.778564453125 44.0927734375 45.778564453125 46.4716796875C45.778564453125 48.8505859375 44.121826171875 50.33740234375 41.403076171875 50.33740234375ZM54.009033203125 61.0H57.152587890625V51.69677734375H66.937255859375V48.97802734375H57.152587890625V42.66259765625H67.744384765625V39.9013671875H54.009033203125Z" fill="#f4f4f5"/></svg></span>Creadas por <b>Roney Fernández Arróliga</b></p>
  <h1 class="up" style="animation-delay:.08s">Apps, juegos y utilidades <em>hechas en Costa Rica</em></h1>
  <p class="lead up" style="animation-delay:.16s">Para Android o iPhone. Sin anuncios y sin pedirle sus datos.</p>
  <div class="tabs up" id="tabs" role="group" aria-label="Filtrar" style="animation-delay:.24s"><span class="ind" id="ind"></span></div>
@@ -221,7 +223,7 @@ dialog[open]::backdrop{animation:fade .4s ease}
 
  <section id="autor" class="rv">
   <div class="card autorc">
-   <span class="mark">RF</span>
+   <span class="mark"><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><path d="M66 20H20v60h60V34" fill="none" stroke="#f4f4f5" stroke-width="3.5"/><path d="M72 20h8v8" fill="none" stroke="#ef4444" stroke-width="3.5"/><path d="M33.501708984375 61.0H36.645263671875V53.013671875H41.318115234375C41.360595703125 53.013671875 41.417236328125 53.013671875 41.459716796875 53.013671875L45.665283203125 61.0H49.205322265625L44.645751953125 52.48974609375C47.279541015625 51.541015625 48.879638671875 49.4169921875 48.879638671875 46.4716796875C48.879638671875 42.43603515625 46.047607421875 39.9013671875 41.530517578125 39.9013671875H33.501708984375ZM36.645263671875 50.33740234375V42.6201171875H41.388916015625C44.107666015625 42.6201171875 45.778564453125 44.0927734375 45.778564453125 46.4716796875C45.778564453125 48.8505859375 44.121826171875 50.33740234375 41.403076171875 50.33740234375ZM54.009033203125 61.0H57.152587890625V51.69677734375H66.937255859375V48.97802734375H57.152587890625V42.66259765625H67.744384765625V39.9013671875H54.009033203125Z" fill="#f4f4f5"/></svg></span>
    <div><p class="kick">Quién las crea</p>
    <h2 style="margin:2px 0 6px;font-size:24px">Roney Fernández Arróliga</h2>
    <p class="desc">Todas las apps, juegos y utilidades de RF Studio son creadas por mí, desde Limón, Costa Rica. Las hago para resolver cosas del día a día, de forma sencilla y desde el teléfono.</p></div>
