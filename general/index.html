@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mis extras">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Mis extras</title>
+<meta name="claude:search" content="Calculadora y registro de horas extra para personal de cualquier departamento: oficina, mantenimiento, operación o turnos. Se anotan horas extra, cambios de horario a jornada nocturna o mixta, días de descanso, días no laborales y feriados trabajados, y calcula el monto según la Convención Colectiva y el Código de Trabajo. Incluye resumen mensual, reporte para copiar y revisión de la boleta de pago en PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pan:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#f1ede7);--mut:light-dark(#5d5850,#aaa39a);--line:light-dark(#d6d1c9,#3a3530);--acc:#c8371e;--accs:light-dark(#fbe3dd,#4a1f17);--ok:light-dark(#1f7a3a,#6fd08e);--oks:light-dark(#dcf1e2,#173a23);--warn:light-dark(#8a5a00,#f0c060);--warns:light-dark(#fbefd2,#3d2f10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:8px 0 4px;font-weight:700}
+h2{font-size:20px;margin:0 0 12px}
+.sub{color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:block;font-size:14px;color:var(--mut);margin:0 0 4px}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:64px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{min-height:44px;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600}
+.pri{background:var(--acc);color:#fff}
+.sec{background:transparent;border:1px solid var(--line)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:15px}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+.prev{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:15px}
+.lines span:first-child{min-width:0}.lines span:last-child{white-space:nowrap;flex:0 0 auto}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:22px;margin-top:6px}
+.tot span:last-child{color:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--bg);border-radius:10px;padding:10px}
+.kpi b{display:block;font-size:22px;line-height:1.1}
+.kpi small{color:var(--mut);font-size:13px}
+.big{font-size:clamp(28px,6vw,40px);font-weight:700;line-height:1.05;color:var(--acc)}
+.split{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 14px;font-size:15px}
+.list{display:flex;flex-direction:column;gap:8px}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:left;width:100%}
+.acts{grid-column:1/-1;display:flex;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+.acts button{flex:1;min-height:44px}
+.del{color:var(--acc)}
+.editbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--accs);color:var(--ink);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-weight:600}
+.editbar[hidden]{display:none}
+.pan.edicion{position:fixed;inset:0;z-index:8;overflow:auto;border-radius:0;margin:0;max-width:none;padding-bottom:40px}
+body.editando{overflow:hidden}
+.d{font-weight:700;text-align:center;line-height:1.1;width:46px}
+.d small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.tag{font-size:13px;padding:1px 8px;border-radius:99px;background:var(--pan);border:1px solid var(--line)}
+.tag.f{background:var(--accs);border-color:transparent}
+.pill{font-size:13px;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.Pagado{background:var(--oks);color:var(--ok)}.Pendiente{background:var(--warns);color:var(--warn)}.Reclamado{background:var(--accs);color:var(--acc)}.No-pagado{background:var(--acc);color:#fff}
+.amt{text-align:right;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bar select{width:auto}
+.note{font-size:13px;color:var(--mut)}
+.cred{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px 28px;letter-spacing:.02em}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.dlg{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.dlg.on{display:flex}
+.dlg .pan{max-width:380px}
+.hint{font-size:13px;color:var(--acc);margin-top:4px;min-height:1em}
+.empty{color:var(--mut);padding:16px 0;text-align:center}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<script>(()=>{let t="dark";try{t=localStorage.getItem("misx-tema")||"dark"}catch(e){}document.documentElement.dataset.theme=t;try{window.AndroidApp&&AndroidApp.tema&&AndroidApp.tema(t==="dark")}catch(e){}})();
+function misxTema(){const n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("misx-tema",n)}catch(e){}try{window.AndroidApp&&AndroidApp.tema&&AndroidApp.tema(n==="dark")}catch(e){}misxBtn()}
+function misxBtn(){const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=document.documentElement.dataset.theme==="dark"?"#171513":"#E7E4DF";const b=document.getElementById("misx-tema");if(b){const d=document.documentElement.dataset.theme==="dark";b.textContent=d?"☀️ Claro":"🌙 Oscuro";b.setAttribute("aria-label",d?"Cambiar a modo claro":"Cambiar a modo oscuro")}}</script>
+<style>.misx-tb{display:flex;justify-content:flex-end;margin:0 0 4px}#misx-tema{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid light-dark(#cfcac3,#3a3632);background:light-dark(#fff,#24211e);color:inherit;font:600 14px system-ui,sans-serif;cursor:pointer}</style>
+<style>/* ajustes de acomodo en pantallas angostas */
+@media(max-width:359px){.row{grid-template-columns:minmax(0,1fr)}.row>div>label:only-child{display:none}}
+.tot{flex-wrap:wrap;gap:2px 12px}.tot span:last-child{margin-left:auto;white-space:nowrap;font-size:clamp(18px,6.2vw,22px)}
+.tag{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.lines div{flex-wrap:wrap}.lines span:first-child{flex:1 1 10em}.lines span:last-child{margin-left:auto}
+@media(max-width:460px){.it{grid-template-columns:auto minmax(0,1fr)}.it .amt{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}.it .amt br{display:none}.it .amt{flex-wrap:wrap}.pill{white-space:nowrap}}
+</style>
+</head>
+<body>
+<main>
+<div class="misx-tb"><button type="button" id="misx-tema" onclick="misxTema()"></button></div><script>misxBtn()</script>
+<h1>Mis extras</h1>
+<p class="sub">Para cualquier departamento: oficina, mantenimiento, operación o turnos. Anote cada vez que trabajó de más (aunque sean 30 minutos o 2 horas), si le cambiaron el horario a noche o mixto, o si trabajó su día libre, su día no laboral o un feriado. La aplicación calcula cuánto le deben pagar y lo guarda.</p>
+<p class="note" id="estado">Conectando…</p>
+
+<section class="pan" id="psal" style="margin-bottom:16px" aria-labelledby="t-sal">
+<h2 id="t-sal">Su salario y su horario normal</h2>
+<div class="row" style="margin-bottom:6px">
+ <div><label for="mensual">Salario mensual de la boleta (₡)</label><input type="number" id="mensual" step="0.01" min="0" inputmode="decimal" placeholder="Ej.: 750000"></div>
+ <div><label>&nbsp;</label><button class="btn pri" type="button" id="gsal" style="width:100%">Guardar</button></div>
+</div>
+<div class="row" style="margin-bottom:6px">
+ <div><label for="hini">Mi horario normal: entro a las</label><input type="time" id="hini" value="08:00" step="900"></div>
+ <div><label for="hfin">y salgo a las</label><input type="time" id="hfin" value="16:00" step="900"></div>
+</div>
+<p class="note" id="jorinfo"></p>
+<p class="note" id="salinfo"></p>
+</section>
+
+<div class="grid">
+<section class="pan" aria-labelledby="t-form">
+<h2 id="t-form">Anotar un día</h2>
+<form id="f">
+<div class="editbar" id="editbar" hidden><span id="edtxt">Editando</span><button class="btn sec" type="button" id="cancelEd">Cancelar</button></div>
+<div class="row">
+ <div><label for="fecha">Fecha</label><input type="date" id="fecha" required><div class="hint" id="fhint"></div></div>
+ <div><label for="est">¿Salió en la boleta?</label><select id="est"><option>Pendiente</option><option>Pagado</option><option>Reclamado</option><option value="No pagado">No pagado</option></select></div>
+</div>
+<label>¿Qué fue?</label>
+<div class="seg" id="tipos" role="group" aria-label="Qué fue"></div>
+<input type="hidden" id="tipo" value="extra">
+<p class="note" id="tdesc" style="margin:6px 0 0"></p>
+<div id="bjor">
+<label style="margin-top:12px">Su jornada ese día</label>
+<div class="seg" id="jors" role="group" aria-label="Jornada"></div>
+<input type="hidden" id="jor" value="">
+</div>
+<div id="bcuanto">
+<label style="margin-top:12px">¿Cuánto tiempo se quedó?</label>
+<div class="seg" id="cuantos" role="group" aria-label="Cuánto"></div>
+</div>
+<div id="bhor">
+<label style="margin-top:12px" id="lhor">Horario</label>
+<div class="row" style="margin-bottom:4px">
+ <div><label for="ini">Desde</label><input type="time" id="ini" value="16:00" step="900"></div>
+ <div><label for="fin">Hasta</label><input type="time" id="fin" value="18:00" step="900"></div>
+</div>
+<p class="note" id="lhint" style="margin:0 0 4px"></p>
+</div>
+<div id="bdesc">
+<label style="margin-top:12px" for="mdesc">Minutos de descanso que no le repusieron</label>
+<div class="seg" id="mdescs" role="group" aria-label="Minutos"></div>
+<input type="number" id="mdesc" min="0" step="5" value="30" inputmode="numeric" style="margin-top:8px">
+</div>
+<label style="margin-top:12px">Motivo (opcional)</label>
+<div class="seg" id="mots" role="group" aria-label="Motivo"></div>
+<input type="hidden" id="mot" value="">
+<label class="chk" id="lav"><input type="checkbox" id="av"> Me avisaron el cambio de horario con menos de 24 h, o fuera de mi jornada (art. 38)</label>
+<div><label for="notas">Notas</label><input id="notas" placeholder="Quién lo pidió, cuándo avisaron, trabajo realizado…"></div>
+<div class="prev" aria-live="polite">
+ <div class="note" id="rango"></div>
+ <div class="lines" id="lines"></div>
+ <div class="tot"><span>Le deben pagar</span><span id="tot">₡0</span></div>
+ <div class="hint" id="aviso"></div>
+</div>
+<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+ <button class="btn pri" type="submit" id="guardar">Guardar</button>
+ <button class="btn sec" type="button" id="nuevo">Limpiar</button>
+ <button class="btn sec" type="button" id="borrar" hidden>Borrar</button>
+</div>
+</form>
+</section>
+
+<section class="pan" aria-labelledby="t-mes">
+<div class="bar"><h2 id="t-mes" style="margin:0">Resumen del mes</h2><select id="mes" aria-label="Mes"></select></div>
+<div class="big" id="mtot">₡0</div>
+<div class="note">Total que le deben pagar por lo trabajado de más</div>
+<div class="split" id="msplit"></div>
+<div class="kpis" id="kpis"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+ <button class="btn sec" type="button" id="copiar">Copiar reporte para planilla</button>
+ <button class="btn sec" type="button" id="csv">Copiar tabla (CSV)</button>
+</div>
+<div class="list" id="lista"></div>
+</section>
+</div>
+
+<section class="pan" style="margin-top:16px" aria-labelledby="t-bol">
+<h2 id="t-bol">Revisar boleta de pago</h2>
+<p class="note">Adjunte el PDF de su comprobante de pago. Se lee aquí mismo en su teléfono: no se sube ni se guarda en ningún lado. La aplicación revisa las tarifas, el detalle de extras por fecha y lo compara con los días que usted anotó.</p>
+<label class="btn pri" for="pdf" style="display:inline-flex;align-items:center;cursor:pointer">Adjuntar boleta (PDF)</label>
+<input type="file" id="pdf" accept="application/pdf,.pdf" style="position:absolute;width:1px;height:1px;opacity:0">
+<div class="row" style="margin-top:12px;margin-bottom:4px"><div><label for="corte">Día de corte de las extras</label><input type="number" id="corte" min="1" max="31" step="1" value="15" inputmode="numeric"></div><div><label>&nbsp;</label><button class="btn sec" type="button" id="gcorte" style="width:100%">Guardar corte</button></div></div>
+<p class="note">Lo trabajado hasta ese día se paga a fin de ese mes; lo de después, en la boleta del mes siguiente. Si su corte es otro día, cámbielo aquí.</p>
+<p class="note" id="bolest" style="margin-top:8px"></p>
+<div id="bolres"></div>
+</section>
+
+<details class="pan" style="margin-top:16px">
+<summary>Tarifas y cómo calcula</summary>
+<div class="lines" id="tarifas" style="margin-top:12px"></div>
+<ul class="note">
+ <li>Salario diario = salario mensual ÷ 30.</li>
+ <li>Horas de día: de 5 a. m. a 7 p. m. Horas de noche: de 7 p. m. a 5 a. m. (Código de Trabajo, art. 135).</li>
+ <li>Jornada diurna: 8 h, hora = diario ÷ 8. Jornada mixta (parte de día y parte de noche): 7 h, hora = diario ÷ 7. Jornada nocturna, o mixta con 3½ h o más de noche: 6 h, hora = diario ÷ 6 (Código de Trabajo, arts. 136 y 138).</li>
+ <li>Hora extra: tiempo y medio, hora ordinaria × 1,5 (Código, art. 139; Convención, art. 40). Cuenta aunque sean pocos minutos u horas.</li>
+ <li>Le cambiaron el horario: si el horario que trabajó es nocturno o mixto, la jornada es más corta (6 o 7 h) y lo que pase de ahí son horas extra.</li>
+ <li>Día de descanso absoluto, DL (Convención, art. 43 f y art. 58): se paga doble. Como el salario mensual ya trae ese día, se suma un pago sencillo adicional. Las extras de ese día: 50 % sobre el valor doble, o sea hora ordinaria × 3.</li>
+ <li>Feriado o asueto (Código, art. 149; Convención, art. 62): pago doble de la jornada, y las extras a triple.</li>
+ <li>Día no laboral, DP (Convención, art. 43 e y art. 59): todo el tiempo trabajado se paga como extraordinario, a tiempo y medio.</li>
+ <li>Descanso o almuerzo no repuesto (Convención, art. 43): pago sencillo adicional proporcional al tiempo.</li>
+ <li>Cambio de horario con menos de 24 h de aviso (art. 38): además, el salario ordinario del turno que tenía. Se cuenta como posible, porque no aplica en fuerza mayor.</li>
+ <li>La jornada ordinaria más las extras no puede pasar de 12 h al día, salvo emergencias (art. 40).</li>
+ <li>Son estimados para comparar con la boleta, no montos oficiales.</li>
+</ul>
+</details>
+</main>
+<footer class="cred">App creada por Roney Fernández Arróliga</footer>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+<div class="pan"><h2 id="dt">¿Borrar este día?</h2><p id="dtx" class="note"></p>
+<div style="display:flex;gap:8px"><button class="btn pri" id="si">Sí, borrar</button><button class="btn sec" id="no">Cancelar</button></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const TIPOS=[["extra","Horas extra (me quedé o entré antes)"],["cambio","Me cambiaron el horario (noche o mixto)"],["DL","Trabajé mi día de descanso (DL)"],["DP","Trabajé mi día no laboral (DP)"],["feriado","Trabajé un feriado o asueto"],["desc","No me dieron el descanso o el almuerzo"]];
+const TDESC={extra:"Tiempo que trabajó antes o después de su horario normal, en un día de trabajo. Ponga solo el tiempo de más.",cambio:"Le pidieron trabajar en otro horario (por ejemplo, de noche o de 2 p. m. a 10 p. m.). Ponga el horario completo que trabajó.",DL:"Su día de descanso absoluto de la semana (art. 43 f). Ponga el horario completo que trabajó.",DP:"Su día no laboral, el que va justo antes del día de descanso (art. 43 e). Ponga el horario completo que trabajó.",feriado:"Feriado de ley o asueto. Ponga el horario completo que trabajó.",desc:"Le interrumpieron el descanso o el almuerzo y no se lo repusieron en las 2 horas siguientes (art. 43)."};
+const JORS=[["diurna","Diurna (8 h)"],["mixta","Mixta (7 h)"],["nocturna","Nocturna (6 h)"]];
+const CUANTOS=[[0.5,"30 min"],[1,"1 h"],[2,"2 h"],[3,"3 h"],[4,"4 h"],[-1,"1 h antes"],[-2,"2 h antes"]];
+const MDESCS=[[15,"15 min"],[30,"30 min"],[60,"1 h"]];
+const MOTS=[["urgente","Trabajo urgente"],["personal","Falta de personal o relevo"],["emergencia","Emergencia"],["capacitacion","Capacitación"],["otro","Otro"]];
+const NT={extra:"Horas extra",cambio:"Cambio de horario",DL:"DL",DP:"DP",feriado:"Feriado",desc:"Descanso no repuesto"};
+const TL={extra:"Horas extra en día de trabajo",cambio:"Cambio de horario",DL:"Trabajó su día de descanso (DL)",DP:"Trabajó su día no laboral (DP)",feriado:"Trabajó un feriado o asueto",desc:"Descanso o almuerzo no repuesto"};
+const CONHOR=t=>t!=="desc";
+const hhmm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const dur=(a,b)=>{let d=mins(b)-mins(a);if(d<=0)d+=1440;return d/60};
+const NM=Object.fromEntries(MOTS);
+const DIAS=["dom","lun","mar","mié","jue","vie","sáb"];
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fmt=n=>"₡"+(Math.round(n*100)/100).toLocaleString("es-CR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const nh=h=>String(Math.round(h*100)/100).replace(".",",");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hoy=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2400)};
+const mins=t=>{const[h,m]=(t||"00:00").split(":").map(Number);return h*60+m};
+const hora=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60;if(!mi&&h===12)return"12 m. d.";if(!mi&&h===0)return"12 a. m.";return(h%12||12)+(mi?":"+String(mi).padStart(2,"0"):"")+" "+(h<12?"a. m.":"p. m.")};
+
+let cfg={mensual:0,hini:"08:00",hfin:"16:00",corte:15};
+let regs={};let editId=null;let store=null;let ocupado=false;
+
+function pascua(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function feriado(s){if(!s)return"";const[y,m,d]=s.split("-").map(Number);const k=String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+ const F={"01-01":"Año Nuevo","04-11":"Juan Santamaría","05-01":"Día del Trabajador","07-25":"Anexión de Guanacaste","08-02":"Virgen de los Ángeles","08-15":"Día de la Madre","08-31":"Día de la Persona Negra","09-15":"Independencia","12-01":"Abolición del Ejército","12-25":"Navidad"};
+ if(F[k])return F[k];const p=pascua(y);const t=new Date(y,m-1,d);const df=Math.round((p-t)/864e5);if(df===3)return"Jueves Santo";if(df===2)return"Viernes Santo";return""}
+
+// Código de Trabajo art. 135: día 5 a. m.–7 p. m.; noche 7 p. m.–5 a. m.
+const esNoche=m=>{const x=((m%1440)+1440)%1440;return x>=1140||x<300};
+// arts. 136 y 138: diurna 8 h; mixta 7 h; nocturna 6 h (mixta con 3½ h o más de noche = nocturna)
+function nocheH(i0,H){let n=0;for(let t=0;t<H*60;t+=15)if(esNoche(i0+t+7.5))n+=0.25;return n}
+function jornada(i0,H){const n=nocheH(i0,Math.min(H,8));return n>=3.5?"nocturna":n>0?"mixta":"diurna"}
+const JH={diurna:8,mixta:7,nocturna:6};
+const jorCfg=()=>jornada(mins(cfg.hini),dur(cfg.hini,cfg.hfin));
+const r2=x=>Math.round(x*100)/100;
+function calc(r){
+ const D=r2((+cfg.mensual||0)/30);const L=[],W=[];
+ const i0=mins(r.ini),H=r.tipo==="desc"?0:Math.max(0,+r.horas||0);
+ let jt,ext=0,rango="";
+ if(r.tipo==="extra"||r.tipo==="desc")jt=r.jor||jorCfg();else jt=H?jornada(i0,H):jorCfg();
+ const J=JH[jt],HO=D/J,E=r2(HO*1.5),E3=r2(HO*3);
+ if(H)rango=`De ${hora(i0)} a ${hora(i0+H*60)} · ${nh(H)} h · jornada ${jt} (${J} h, hora ordinaria ${fmt(HO)})`;
+ let cambio=false;
+ if(r.tipo==="extra"){
+  ext=H;if(H)L.push([`${nh(H)} h extra a tiempo y medio, jornada ${jt} (${fmt(E)}/h)`,H*E]);
+  if(H&&J+H>12)W.push(`Su jornada (${J} h) más ${nh(H)} h extra pasa de 12 h: solo se permite en emergencias (art. 40).`);
+ }else if(r.tipo==="cambio"){
+  cambio=true;ext=Math.max(0,H-J);
+  if(ext)L.push([`${nh(ext)} h extra: pasan de la jornada ${jt} de ${J} h (${fmt(E)}/h)`,ext*E]);
+  if(r.av)L.push(["Cambio de horario con poco aviso: salario del turno que tenía (posible, art. 38)",D]);
+  if(H&&H<J)W.push(`Trabajó ${nh(H)} h, menos que la jornada ${jt} de ${J} h.`);
+  if(jt==="diurna"&&jorCfg()==="diurna"&&!ext&&!r.av)W.push("El horario sigue siendo diurno de 8 h: no genera extras. Si se quedó más tiempo, ponga la hora real de salida.");
+ }else if(r.tipo==="DP"){
+  ext=H;if(H)L.push([`${nh(H)} h de DP como extraordinarias, a tiempo y medio (${fmt(E)}/h)`,H*E]);
+ }else if(r.tipo==="DL"||r.tipo==="feriado"){
+  const ord=Math.min(H,J);ext=Math.max(0,H-J);const n=NT[r.tipo];
+  if(ord)L.push([`${n}: ${nh(ord)} h de jornada ${jt}, pago sencillo adicional (completa el doble)`,D*ord/J]);
+  if(ext)L.push([`${nh(ext)} h extra en ${n}: tiempo y medio sobre el doble (${fmt(E3)}/h)`,ext*E3]);
+ }else if(r.tipo==="desc"){
+  const m=Math.max(0,+r.mdesc||0);rango=`${m} min de descanso no repuesto · jornada ${jt} (hora ordinaria ${fmt(HO)})`;
+  if(m)L.push([`${m} min de descanso no repuesto, pago sencillo adicional (art. 43)`,HO*m/60]);
+ }
+ if(H>12)W.push("Más de 12 horas en un día solo se permite en emergencias (art. 40).");
+ if(!D)W.push("Ponga su salario mensual arriba para calcular los montos.");
+ return{L,W,tot:L.reduce((s,x)=>s+x[1],0),rango,H,ext,cambio,jt,J,HO}}
+
+const campos=["fecha","tipo","jor","ini","fin","mdesc","mot","av","est","notas"];
+function leer(){const ini=$("ini").value||"00:00",fin=$("fin").value||ini;const t=$("tipo").value;return{fecha:$("fecha").value,tipo:t,jor:$("jor").value||jorCfg(),ini,fin,horas:t==="desc"?0:dur(ini,fin),mdesc:+$("mdesc").value||0,mot:$("mot").value,av:t==="cambio"&&$("av").checked,est:$("est").value,notas:$("notas").value.trim()}}
+function poner(r){for(const k of campos){if(k==="av")$(k).checked=!!r[k];else $(k).value=r[k]??""}pintar();prev()}
+const segs=(id,L,cur)=>$(id).innerHTML=L.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${t}</button>`).join("");
+function cuantoAct(){const H=dur($("ini").value,$("fin").value),a=mins($("ini").value),b=mins($("fin").value);if(a===mins(cfg.hfin))return H;if(b===mins(cfg.hini))return-H;return null}
+function pintar(){const t=$("tipo").value;segs("tipos",TIPOS,t);$("tdesc").textContent=TDESC[t]||"";
+ const usaJor=t==="extra"||t==="desc";$("bjor").hidden=!usaJor;if(usaJor)segs("jors",JORS,$("jor").value||jorCfg());
+ $("bcuanto").hidden=t!=="extra";if(t==="extra")segs("cuantos",CUANTOS,cuantoAct());
+ $("bhor").hidden=!CONHOR(t);$("bdesc").hidden=t!=="desc";if(t==="desc")segs("mdescs",MDESCS,$("mdesc").value);
+ $("lhor").textContent=t==="extra"?"Tiempo extra: desde – hasta":"Horario completo que trabajó";
+ $("lhint").textContent=t==="extra"?`Su horario normal es de ${hora(mins(cfg.hini))} a ${hora(mins(cfg.hfin))}. Si se quedó, «Desde» es su hora de salida normal.`:t==="cambio"?"Ejemplo: de 10 p. m. a 6 a. m. es jornada nocturna (6 h): las 2 h de más son extra.":"";
+ segs("mots",MOTS,$("mot").value);$("lav").hidden=t!=="cambio"}
+function prev(){const r=leer(),c=calc(r);
+ $("rango").textContent=c.rango;$("lines").innerHTML=c.L.length?c.L.map(([t,v])=>`<div><span>${esc(t)}</span><span>${fmt(v)}</span></div>`).join(""):'<div><span class="note">Nada de más con estos datos.</span></div>';$("tot").textContent=fmt(c.tot);$("aviso").textContent=c.W.join(" ");
+ const fe=$("fecha").value;const f=feriado(fe);const d=fe?DIAS[new Date(fe+"T12:00").getDay()]:"";$("fhint").textContent=(d?d+". ":"")+(f?"Feriado: "+f:"")}
+function fijarTipo(v){const hi=cfg.hini,hf=cfg.hfin;if(v==="extra"){$("ini").value=hf;$("fin").value=hhmm(mins(hf)+120)}else if(v==="cambio"){$("ini").value="22:00";$("fin").value="06:00"}else if(v!=="desc"){$("ini").value=hi;$("fin").value=hf}}
+function limpiar(){editId=null;const t=feriado(hoy())?"feriado":"extra";poner({fecha:hoy(),tipo:t,jor:jorCfg(),ini:"",fin:"",mdesc:30,mot:"",av:false,est:"Pendiente",notas:""});fijarTipo(t);pintar();prev();$("guardar").textContent="Guardar";$("borrar").hidden=true;$("editbar").hidden=true;$("t-form").closest("section").classList.remove("edicion");document.body.classList.remove("editando")}
+
+function meses(){const s=new Set(Object.values(regs).map(r=>r.fecha.slice(0,7)));s.add(hoy().slice(0,7));const cur=$("mes").value;const L=[...s].sort().reverse();
+ $("mes").innerHTML=L.map(m=>{const[y,mm]=m.split("-");return`<option value="${m}">${MESES[+mm-1]} ${y}</option>`}).join("");$("mes").value=L.includes(cur)?cur:L[0]}
+function lista(){meses();const m=$("mes").value;const R=Object.entries(regs).filter(([,r])=>r.fecha.startsWith(m)).sort((a,b)=>a[1].fecha.localeCompare(b[1].fecha)||a[1].ini.localeCompare(b[1].ini));
+ let tot=0,pag=0,ext=0,dext=0,dias=0,ht=0;
+ $("lista").innerHTML=R.length?R.map(([id,r])=>{const c=calc(r);tot+=c.tot;if(r.est==="Pagado")pag+=c.tot;ext+=c.ext;ht+=c.H;if(r.tipo==="extra"||r.tipo==="cambio"){if(c.ext)dext++}else if(r.tipo!=="desc")dias++;
+  const d=new Date(r.fecha+"T12:00");const i0=mins(r.ini);
+  const tg=[NT[r.tipo]];if(r.tipo==="desc")tg.push(r.mdesc+" min");else tg.push(`${hora(i0)} – ${hora(i0+c.H*60)}`,nh(c.H)+" h","jornada "+c.jt);if(r.mot)tg.push(NM[r.mot]);if(r.av)tg.push("Aviso < 24 h");
+  return`<div class="it" data-id="${esc(id)}"><div class="d">${d.getDate()}<small>${DIAS[d.getDay()]}</small></div><div><div class="tags">${tg.map((t,i)=>`<span class="tag${i===0&&r.tipo!=="extra"?" f":""}">${esc(t)}</span>`).join("")}</div>${r.notas?`<div class="note">${esc(r.notas)}</div>`:""}</div><div class="amt">${fmt(c.tot)}<br><span class="pill ${esc(r.est.replace(" ","-"))}">${esc(r.est)}</span></div><div class="acts"><button type="button" class="btn sec" data-a="ed">Editar</button><button type="button" class="btn sec del" data-a="del">Borrar</button></div></div>`}).join(""):'<p class="empty">Todavía no hay nada anotado en este mes.</p>';
+ $("mtot").textContent=fmt(tot);
+ $("msplit").innerHTML=`<span>Ya pagado: <b>${fmt(pag)}</b></span><span>Por cobrar o verificar: <b style="color:var(--acc)">${fmt(tot-pag)}</b></span>`;
+ $("kpis").innerHTML=[[nh(ext),"horas extra"],[dext,"días con extras"],[dias,"DL, DP o feriados"],[nh(ht),"horas anotadas"]].map(([v,t])=>`<div class="kpi"><b>${v}</b><small>${t}</small></div>`).join("");
+ return R}
+
+function tarifas(){const D=r2((+cfg.mensual||0)/30);const T=[["Salario diario (mensual ÷ 30)",D]];
+ for(const[j,h]of[["diurna",8],["mixta",7],["nocturna",6]]){T.push([`Hora ordinaria ${j} (diario ÷ ${h})`,D/h],[`Hora extra ${j}, tiempo y medio`,D/h*1.5],[`Hora extra ${j} en DL, feriado o asueto (triple)`,D/h*3])}
+ T.push(["DL, feriado o asueto: pago adicional de la jornada",D]);
+ $("tarifas").innerHTML=D?T.map(([t,v])=>`<div><span>${t}</span><span>${fmt(v)}</span></div>`).join(""):'<div><span class="note">Ponga su salario mensual para ver sus tarifas.</span></div>';
+ const jt=jorCfg(),J=JH[jt];const n=nocheH(mins(cfg.hini),dur(cfg.hini,cfg.hfin));
+ $("jorinfo").textContent=`Con ese horario su jornada es ${jt} (${J} h)${n?`: tiene ${nh(n)} h de noche (7 p. m. a 5 a. m.)`:""}. Si trabaja por turnos, ponga el horario de su turno; también puede escoger la jornada en cada día.`;
+ $("salinfo").textContent=D?`Su salario diario es ${fmt(D)}. Su hora extra (jornada ${jt}): ${fmt(D/J*1.5)}.`:"Ejemplo: con un salario mensual de ₡750 000, el salario diario es ₡25 000,00 y la hora extra diurna es ₡4 687,50. Ponga el «Salario mensual» de su boleta (no solo el salario base) para calcular el suyo."}
+
+const LS="misextras-general-v1";
+const local={async all(){try{return JSON.parse(localStorage.getItem(LS)||"{}")}catch{return{}}},async put(id,r){const a=await local.all();a[id]=r;try{localStorage.setItem(LS,JSON.stringify(a))}catch{}},async del(id){const a=await local.all();delete a[id];try{localStorage.setItem(LS,JSON.stringify(a))}catch{}},async cfg(c){try{if(c)localStorage.setItem(LS+"-cfg",JSON.stringify(c));return JSON.parse(localStorage.getItem(LS+"-cfg")||"null")}catch{return null}}};
+const ponCfg=v=>{cfg={mensual:+v.mensual||0,hini:v.hini||"08:00",hfin:v.hfin||"16:00",corte:+v.corte||15}};
+async function conectar(){
+ if(window.AndroidApp)return usarLocal("Sus datos se guardan en este teléfono.");
+ let listo=false;const t=setTimeout(()=>{if(!listo)usarLocal("No se pudo conectar a la nube: se guarda solo en este teléfono.")},10000);
+ try{const db=await window.claude?.use?.("db");const u=await window.claude?.use?.("user");
+  if(!db||!u){clearTimeout(t);return usarLocal("Se guarda solo en este teléfono.")}
+  const id=await u.id();const base="data/users/"+id+"/lists/dias-general";const cp="data/users/"+id+"/lists/ajustes/general";
+  store={put:(k,r)=>db.doc(base+"/"+k).set(r),del:k=>db.doc(base+"/"+k).delete(),cfg:c=>db.doc(cp).set(c)};
+  db.doc(cp).get().then(s=>{if(s.exists){ponCfg(s.data());aj();if(!editId)limpiar();lista()}}).catch(()=>{});
+  db.collection(base).onSnapshot(s=>{listo=true;clearTimeout(t);const n={};s.docs.forEach(d=>{const v=d.data();if(v&&v.fecha)n[d.id]=v});regs=n;lista();$("estado").textContent="Guardado en su cuenta: es privado y lo ve igual en el teléfono y en la computadora."},()=>{clearTimeout(t);usarLocal("Error al leer de la nube: se guarda solo en este teléfono.")});
+ }catch(e){clearTimeout(t);usarLocal("Se guarda solo en este teléfono.")}}
+async function usarLocal(msg){if(store&&store.local)return;store={local:true,put:local.put,del:local.del,cfg:local.cfg};regs=await local.all();const c=await local.cfg();if(c)ponCfg({...cfg,...c});aj();if(!editId)limpiar();$("estado").textContent=msg;lista();prev()}
+function aj(){$("mensual").value=cfg.mensual||"";$("hini").value=cfg.hini;$("hfin").value=cfg.hfin;$("corte").value=cfg.corte||15;tarifas()}
+async function gcfg(msg){tarifas();pintar();prev();lista();try{await store?.cfg(cfg);toast(msg)}catch{toast("No se pudo guardar")}}
+
+const clic=(id,fn)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b){fn(b.dataset.v);pintar();prev()}});
+clic("tipos",v=>{$("tipo").value=v;fijarTipo(v)});
+clic("jors",v=>{$("jor").value=v});
+clic("cuantos",v=>{v=+v;if(v>0){$("ini").value=cfg.hfin;$("fin").value=hhmm(mins(cfg.hfin)+v*60)}else{$("fin").value=cfg.hini;$("ini").value=hhmm(mins(cfg.hini)+v*60)}});
+clic("mdescs",v=>{$("mdesc").value=v});
+clic("mots",v=>{$("mot").value=$("mot").value===v?"":v});
+$("f").addEventListener("input",e=>{if(e.target.id==="fecha"&&feriado($("fecha").value)&&$("tipo").value==="extra"){$("tipo").value="feriado";fijarTipo("feriado")}pintar();prev()});
+$("f").addEventListener("submit",async e=>{e.preventDefault();if(ocupado)return;const r=leer();if(!r.fecha)return toast("Ponga la fecha");if(r.tipo==="desc"?!r.mdesc:!r.horas)return toast(r.tipo==="desc"?"Ponga los minutos":"Ponga el horario");if(!store)return toast("Esperando conexión…");
+ ocupado=true;$("guardar").disabled=true;const id=editId||r.fecha+"-"+Math.random().toString(36).slice(2,7);
+ try{await store.put(id,r);regs[id]=r;toast(editId?"Actualizado":"Guardado");limpiar();lista();$("mes").value=r.fecha.slice(0,7);lista()}catch{toast("No se pudo guardar, intente de nuevo")}
+ ocupado=false;$("guardar").disabled=false});
+$("nuevo").onclick=limpiar;
+function editar(id){editId=id;const r=regs[id];if(!r)return;poner({mdesc:30,jor:jorCfg(),...r});$("guardar").textContent="Guardar cambios";$("borrar").hidden=false;$("edtxt").textContent="Editando: "+fFecha(r.fecha);$("editbar").hidden=false;const sec=$("t-form").closest("section");sec.classList.add("edicion");document.body.classList.add("editando");sec.scrollTop=0;$("cancelEd").focus({preventScroll:true})}
+function pedirBorrar(id){const r=regs[id];if(!r)return;borrarId=id;$("dtx").textContent=fFecha(r.fecha)+" · "+NT[r.tipo]+" · "+fmt(calc(r).tot);$("dlg").classList.add("on");$("si").focus()}
+let borrarId=null;
+$("lista").addEventListener("click",e=>{const it=e.target.closest(".it");if(!it)return;const a=e.target.closest("[data-a]")?.dataset.a;if(a==="del")pedirBorrar(it.dataset.id);else editar(it.dataset.id)});
+$("cancelEd").onclick=limpiar;
+$("mes").onchange=lista;
+$("borrar").onclick=()=>pedirBorrar(editId);
+$("no").onclick=()=>$("dlg").classList.remove("on");
+$("si").onclick=async()=>{$("dlg").classList.remove("on");const id=borrarId;if(!id)return;try{await store.del(id);delete regs[id];lista();toast("Borrado")}catch{toast("No se pudo borrar")}if(id===editId)limpiar();borrarId=null};
+$("gsal").onclick=()=>{const v=+$("mensual").value;if(!v)return toast("Ponga su salario mensual");cfg.mensual=v;cfg.hini=$("hini").value||"08:00";cfg.hfin=$("hfin").value||"16:00";gcfg("Guardado");if(!editId)limpiar()};
+for(const k of["hini","hfin"])$(k).addEventListener("change",()=>{cfg[k]=$(k).value||cfg[k];tarifas();if(!editId)limpiar()});
+async function copiar(t,ok){if(window.AndroidApp){AndroidApp.copiar(t);return toast(ok)}try{await navigator.clipboard.writeText(t);toast(ok)}catch{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();const r=document.execCommand("copy");x.remove();toast(r?ok:"No se pudo copiar")}}
+const DL_=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const fFecha=f=>{const d=new Date(f+"T12:00");const[y,m,dd]=f.split("-");return DL_[d.getDay()][0].toUpperCase()+DL_[d.getDay()].slice(1)+" "+dd+"/"+m+"/"+y};
+$("copiar").onclick=()=>{const R=lista();const m=$("mes");const SEP="────────────────";const D=(+cfg.mensual||0)/30;
+ const out=["*REPORTE DE HORAS EXTRA Y DÍAS TRABAJADOS*","Mes: "+m.options[m.selectedIndex].text];if(D)out.push("Salario diario: "+fmt(D));out.push(`Horario normal: ${hora(mins(cfg.hini))} a ${hora(mins(cfg.hfin))} (jornada ${jorCfg()})`,"Días reportados: "+R.length,"");
+ let t=0,pg=0;
+ R.forEach(([,r],i)=>{const c=calc(r);t+=c.tot;if(r.est==="Pagado")pg+=c.tot;const i0=mins(r.ini);
+  out.push(SEP,`*${i+1}. ${fFecha(r.fecha)}*`,"Tipo: "+TL[r.tipo]+(feriado(r.fecha)?" ("+feriado(r.fecha)+")":""));
+  if(r.tipo==="desc")out.push(`Descanso no repuesto: ${r.mdesc} min`);else out.push(`${r.tipo==="extra"?"Tiempo extra":"Horario trabajado"}: ${hora(i0)} a ${hora(i0+c.H*60)} (${nh(c.H)} h, jornada ${c.jt})`);
+  if(r.av)out.push("Cambio avisado con menos de 24 h: sí");
+  if(r.mot)out.push("Motivo: "+NM[r.mot]);
+  out.push("Detalle:");c.L.forEach(([a,v])=>out.push("  • "+a+": "+fmt(v)));
+  out.push(`*Total del día: ${fmt(c.tot)}*`,"Estado: "+r.est);if(r.notas)out.push("Nota: "+r.notas);out.push("")});
+ out.push(SEP,"*RESUMEN DEL MES*","Total: "+fmt(t),"Ya pagado: "+fmt(pg),"Pendiente de pago: "+fmt(t-pg));
+ copiar(out.join("\n"),"Reporte copiado")};
+$("csv").onclick=()=>{const R=lista();const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';const rows=[["Fecha","Qué fue","Jornada","Desde","Hasta","Horas","Horas extra","Minutos descanso","Motivo","Estado","Monto","Notas"]];
+ R.forEach(([,r])=>{const c=calc(r);rows.push([r.fecha,NT[r.tipo],c.jt,r.tipo==="desc"?"":r.ini,r.tipo==="desc"?"":r.fin,c.H,c.ext,r.tipo==="desc"?r.mdesc:"",NM[r.mot]||"",r.est,c.tot.toFixed(2),r.notas])});copiar(rows.map(r=>r.map(q).join(",")).join("\n"),"Tabla copiada")};
+
+// ===== Revisión de boleta (se procesa solo en el navegador) =====
+let bol=null;
+const num=t=>+String(t).replace(/\./g,"").replace(",",".");
+const iso=t=>{const[d,m,y]=t.split(".");return y+"-"+m+"-"+d};
+const sumaDia=(f,n)=>{const d=new Date(f+"T12:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function cargarPdfjs(){return new Promise((ok,mal)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const sc=document.createElement("script");sc.src="pdf.min.js";sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc="pdf.worker.min.js";ok(window.pdfjsLib)};sc.onerror=()=>mal(new Error("No se pudo cargar el lector de PDF"));document.head.appendChild(sc)})}
+async function lineasPdf(buf){const lib=await cargarPdfjs();const doc=await lib.getDocument({data:buf}).promise;const out=[];
+ for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n);const tc=await pg.getTextContent();const filas=[];
+  for(const it of tc.items){if(!it.str||!it.str.trim())continue;const x=it.transform[4],y=it.transform[5];let f=filas.find(r=>Math.abs(r.y-y)<2.5);if(!f){f={y,its:[]};filas.push(f)}f.its.push({x,w:it.width||0,s:it.str})}
+  filas.sort((a,b)=>b.y-a.y);for(const f of filas){f.its.sort((a,b)=>a.x-b.x);let s="",fin=null;for(const it of f.its){if(fin!==null)s+=it.x-fin>6?"   ":it.x-fin>0.5?" ":"";s+=it.s;fin=it.x+it.w}out.push(s.replace(/\s+$/,""))}}
+ return out}
+function leerBoleta(L){const T=L.join("\n");const b={ing:[],det:[],aus:[]};
+ let m=T.match(/Salario Mensual:\s*([\d.]+,\d\d)/);b.mensual=m?num(m[1]):0;
+ m=T.match(/Salario Diario:\s*([\d.]+,\d\d)/);b.diario=m?num(m[1]):0;
+ m=T.match(/(\d\d\.\d\d\.\d{4})\s*al\s*(\d\d\.\d\d\.\d{4})/);if(m){b.desde=iso(m[1]);b.hasta=iso(m[2])}
+ for(const l of L){
+  let d=l.match(/^\s*(\d{4})\s+(.+?)\s+(\d\d\.\d\d\.\d{4})\s+(\d+,\d\d)\s+Horas/i);if(d){b.det.push({cod:d[1],nom:d[2].trim(),fecha:iso(d[3]),h:num(d[4])});continue}
+  let a=l.match(/^\s*(?:[A-Z]{2}\d\d\s+)?(.*?Subsidio.*?)\s+(\d\d\.\d\d\.\d{4})\s+(\d\d\.\d\d\.\d{4})/i);if(a){b.aus.push({nom:a[1].trim(),desde:iso(a[2]),hasta:iso(a[3])});continue}
+  let sb=l.match(/^\s*(Subsidio[^\d]*\d+\s*%)\s+(\d{1,3},\d\d)\s+([\d.]+,\d\d)(?!\s*-)/i);if(sb){b.ing.push({nom:sb[1].trim(),cant:num(sb[2]),imp:num(sb[3])});continue}
+  let g=l.match(/^\s*((?:Extras|Subsidio|Pago Temperatura|Feriado|Doble|Tiempo)[^\d]*?)\s+(\d{1,3},\d\d)\s+(?:\d{1,2},\d\d\s+)?([\d.]+,\d\d)(?!\s*-)/i);if(g)b.ing.push({nom:g[1].trim(),cant:num(g[2]),imp:num(g[3])})}
+ return b}
+const dm=f=>f.slice(8)+"/"+f.slice(5,7)+"/"+f.slice(0,4);
+const mesNom=ym=>{const[y,m]=ym.split("-");return MESES[+m-1]+" "+y};
+const masMes=(ym,n)=>{let[y,m]=ym.split("-").map(Number);m+=n;while(m>12){m-=12;y++}while(m<1){m+=12;y--}return y+"-"+String(m).padStart(2,"0")};
+const diaCorte=ym=>{const c=+cfg.corte||15;const[y,m]=ym.split("-").map(Number);const ult=new Date(y,m,0).getDate();return ym+"-"+String(Math.min(c,ult)).padStart(2,"0")};
+// boleta (año-mes) en la que debe salir lo trabajado en una fecha
+const boletaDe=f=>{const ym=f.slice(0,7);return f<=diaCorte(ym)?ym:masMes(ym,1)};
+function corteDe(b){if(!b.hasta)return null;const ym=b.hasta.slice(0,7);let ini=sumaDia(diaCorte(masMes(ym,-1)),1),fin=diaCorte(ym),aj=false;
+ const fs=b.det.filter(d=>!/temperatura/i.test(d.nom)).map(d=>d.fecha).sort();if(fs.length){if(fs[0]<ini){ini=fs[0];aj=true}if(fs[fs.length-1]>fin){fin=fs[fs.length-1];aj=true}}
+ return{ini,fin,ajustado:aj,sig:masMes(ym,1)}}
+function analizar(b){const D=b.diario||Math.round((+cfg.mensual||0)/30*100)/100;const HOn=D/6,HOd=D/8,HOm=D/7;const res=[];const ok=(t,x)=>res.push(["Bien",t,x]),rev=(t,x)=>res.push(["Revisar",t,x]),fal=(t,x)=>res.push(["Falta",t,x]);
+ // 1. tarifas de cada línea de extras
+ for(const g of b.ing.filter(g=>/extra|doble|feriado|tiempo/i.test(g.nom))){const r=g.imp/g.cant;const noc=/noct/i.test(g.nom)||(!/diur|mixt/i.test(g.nom)&&jorCfg()==='nocturna');const mix=/mixt/i.test(g.nom)||(!/diur|noct/i.test(g.nom)&&jorCfg()==='mixta');const HO=noc?HOn:mix?HOm:HOd;const x=r/HO;const esp15=Math.round(HO*1.5*100)/100;
+  const tx=`${g.cant} h × ${fmt(r)} = ${fmt(g.imp)}. Equivale a ${x.toFixed(2).replace(".",",")} veces la hora ordinaria ${noc?"nocturna":mix?"mixta":"diurna"} (${fmt(HO)}).`;
+  if(/vez|media|fija/i.test(g.nom)){if(Math.abs(r-esp15)<=0.05)ok(g.nom,tx+" Es la tarifa correcta de tiempo y medio.");else if(r<esp15)fal(g.nom,tx+` Debería ser ${fmt(esp15)} por hora: faltan ${fmt((esp15-r)*g.cant)}.`);else ok(g.nom,tx)}
+  else if(/doble|feriado|triple/i.test(g.nom)){const e3=Math.round(HO*3*100)/100;if(r+0.05>=e3)ok(g.nom,tx+" Corresponde a extras en DL o feriado (triple).");else rev(g.nom,tx+` Si son extras en DL o feriado, deberían ir a ${fmt(e3)} por hora (art. 58).`)}
+  else rev(g.nom,tx)}
+ // 2. suma del detalle = cantidad pagada
+ for(const g of b.ing.filter(g=>/extra/i.test(g.nom))){const s=b.det.filter(d=>d.nom.toLowerCase().slice(0,14)===g.nom.toLowerCase().slice(0,14)).reduce((a,d)=>a+d.h,0);if(s&&Math.abs(s-g.cant)>0.01)rev(g.nom+": detalle",`El detalle por fecha suma ${s} h pero se pagaron ${g.cant} h.`)}
+ // 3. corte de extras de esta boleta
+ const cv=corteDe(b);
+ if(cv)res.push(["Corte","Corte de extras de esta boleta",`Esta boleta paga las extras del ${dm(cv.ini)} al ${dm(cv.fin)} (corte el día ${+cfg.corte||15} de cada mes${cv.ajustado?", ajustado según las fechas que trae la boleta":""}). Lo que trabajó después del ${dm(cv.fin)} debe venir en la boleta de ${mesNom(cv.sig)}.`]);
+ // 4. días con temperatura larga y sin extras
+ const porDia={};for(const d of b.det){(porDia[d.fecha]??={ex:0,fij:0,temp:0,otros:[]});const o=porDia[d.fecha];if(/temperatura/i.test(d.nom))o.temp+=d.h;else if(/fija/i.test(d.nom))o.fij+=d.h;else{o.ex+=d.h;o.otros.push(d)}}
+ const anot=new Set(Object.values(regs).map(r=>r.fecha));for(const[f,o]of Object.entries(porDia).sort())if(o.temp>8&&!o.ex&&!o.fij&&!anot.has(f))fal(fFecha(f),`Tiene ${o.temp} h de temperatura (trabajó más de 8 h) pero no aparece ninguna hora extra ese día, ni las extras fijas. Revise si le faltan horas extra ese día.`);
+ // 5. incapacidad
+ const sub=b.ing.find(g=>/subsidio/i.test(g.nom));if(sub){const pct=(sub.nom.match(/(\d+)\s*%/)||[])[1];if(pct&&+pct<100){const falta=sub.cant*D-sub.imp;fal(sub.nom,`Le pagaron ${sub.cant} día(s) de incapacidad al ${pct} % (${fmt(sub.imp)}). El art. 60 de la Convención obliga a RECOPE a completar el 100 %, incluidos los primeros 3 días: faltarían unos ${fmt(falta)}. Revise si la CCSS le depositó algo aparte.`)}}
+ // 6. salario configurado
+ if(b.mensual&&Math.abs(b.mensual-(+cfg.mensual||0))>0.01)rev("Su salario en la aplicación",`La boleta dice salario mensual ${fmt(b.mensual)} y en la aplicación tiene ${cfg.mensual?fmt(+cfg.mensual):"nada"}. Toque «Usar el salario de la boleta» para corregirlo.`);
+ // 7. días anotados contra la boleta, según el corte
+ const cuadran=[];const ini=cv?sumaDia(cv.ini,-40):"0000",fin=cv?sumaDia(cv.fin,62):"9999";
+ const usados=new Set(),regsF=new Set(Object.values(regs).map(r=>r.fecha));const R=Object.entries(regs).filter(([,r])=>r.fecha>=ini&&r.fecha<=fin).sort((a,b)=>a[1].fecha.localeCompare(b[1].fecha));
+ let enCorte=0;
+ for(const[id,r]of R){const c=calc(r);if(!c.tot)continue;const no=d=>!/temperatura|fija/i.test(d.nom);let ds=b.det.filter(d=>d.fecha===r.fecha&&no(d));if(!ds.length&&!usados.has(sumaDia(r.fecha,1))&&!regsF.has(sumaDia(r.fecha,1)))ds=b.det.filter(d=>d.fecha===sumaDia(r.fecha,1)&&no(d));ds.forEach(d=>usados.add(d.fecha));const h=ds.reduce((a,d)=>a+d.h,0);const t=fFecha(r.fecha)+" · "+NT[r.tipo];
+  const dentro=!cv||(r.fecha>=cv.ini&&r.fecha<=cv.fin);const tarde=cv&&r.fecha>cv.fin;const antes=cv&&r.fecha<cv.ini;const toca=mesNom(boletaDe(r.fecha));
+  if(dentro)enCorte++;
+  if(tarde&&!ds.length){res.push(["Próxima",t,`Todavía no entra en el corte de esta boleta (corte al ${dm(cv.fin)}). Debe venir en la boleta de ${toca}: ${fmt(c.tot)}.`]);continue}
+  if(antes&&!ds.length){res.push(["Info",t,`Es del corte anterior: debía venir en la boleta de ${toca}, no en esta. Si no venía ahí, hay que reclamarlo (${fmt(c.tot)}).`]);continue}
+  if(r.tipo==="extra"||r.tipo==="cambio"||r.tipo==="DP"){const esp=c.ext;
+   if(h>=esp){ok(t,`Anotó ${esp} h extra y en la boleta aparecen ${h} h.`);cuadran.push(id)}
+   else if(h>0)fal(t,`Anotó ${esp} h extra pero en la boleta solo aparecen ${h} h: faltan ${esp-h} h (≈ ${fmt((esp-h)*c.HO*1.5)}).`);
+   else fal(t,`Está dentro del corte de esta boleta y no aparecen sus ${esp} h extra (≈ ${fmt(c.tot)}). Hay que reclamarlas.`)}
+  else{if(ds.length)rev(t,`En la boleta aparece: ${ds.map(d=>d.nom+" "+d.h+" h").join(", ")}. Según la Convención le corresponden ${fmt(c.tot)} por ese día: compare el monto pagado.`);else fal(t,`Está dentro del corte de esta boleta y no aparece nada por este día. Le corresponden ${fmt(c.tot)}.`)}}
+ if(!R.length)res.push(["Info","Días anotados","No tiene días con extras anotados cerca de este período, así que solo se revisaron las tarifas y el detalle de la boleta."]);
+ return{res,cuadran,D}}
+function verBoleta(){const b=bol;if(!b)return;const{res,cuadran}=analizar(b);const orden={Corte:-1,Falta:0,Revisar:1,Próxima:2,Bien:3,Info:4};res.sort((a,b)=>orden[a[0]]-orden[b[0]]);
+ const n=k=>res.filter(x=>x[0]===k).length;const per=b.desde?`${b.desde.split("-").reverse().join("/")} al ${b.hasta.split("-").reverse().join("/")}`:"período no encontrado";
+ const cls={Bien:"Pagado",Revisar:"Pendiente",Falta:"No-pagado",Info:"Reclamado",Próxima:"Pendiente",Corte:"Reclamado"};
+ $("bolres").innerHTML=`<div class="split"><span>Período: <b>${esc(per)}</b></span><span>Salario diario: <b>${fmt(b.diario)}</b></span></div>
+ <div class="kpis"><div class="kpi"><b>${n("Falta")}</b><small>posibles faltantes</small></div><div class="kpi"><b>${n("Revisar")}</b><small>para revisar</small></div><div class="kpi"><b>${n("Bien")}</b><small>bien pagado</small></div><div class="kpi"><b>${n("Próxima")}</b><small>para la próxima boleta</small></div></div>
+ <div class="list">${res.map(([e,t,x])=>`<div class="it" style="grid-template-columns:minmax(0,1fr) auto;cursor:default"><div><b>${esc(t)}</b><div class="note">${esc(x)}</div></div><span class="pill ${cls[e]}">${e==="Falta"?"Posible faltante":e==="Próxima"?"Próxima boleta":e}</span></div>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${cuadran.filter(id=>regs[id]&&regs[id].est!=="Pagado").length?`<button class="btn sec" type="button" id="bolpag">Marcar como pagados los días que cuadran (${cuadran.filter(id=>regs[id].est!=="Pagado").length})</button>`:""}${b.mensual&&Math.abs(b.mensual-(+cfg.mensual||0))>0.01?`<button class="btn sec" type="button" id="bolsal">Usar el salario de la boleta</button>`:""}<button class="btn sec" type="button" id="bolcop">Copiar resultado</button></div>`;
+ $("bolpag")?.addEventListener("click",async()=>{let k=0;for(const id of cuadran){const r=regs[id];if(r&&r.est!=="Pagado"){const nr={...r,est:"Pagado"};try{await store.put(id,nr);regs[id]=nr;k++}catch{}}}lista();toast(k+" día(s) marcados como pagados");verBoleta()});
+ $("bolsal")?.addEventListener("click",()=>{cfg.mensual=b.mensual;aj();gcfg("Salario actualizado");verBoleta()});
+ $("bolcop").addEventListener("click",()=>{const out=["*REVISIÓN DE BOLETA DE PAGO*","Período: "+per,"Salario diario: "+fmt(b.diario),""];const nom={Falta:"POSIBLE FALTANTE",Revisar:"REVISAR",Bien:"BIEN",Info:"INFORMACIÓN",Próxima:"PRÓXIMA BOLETA",Corte:"CORTE"};res.forEach(([e,t,x])=>out.push("────────────────","*"+nom[e]+": "+t+"*",x,""));copiar(out.join("\n"),"Resultado copiado")})}
+$("gcorte").onclick=()=>{const v=+$("corte").value;if(!(v>=1&&v<=31))return toast("Ponga un día entre 1 y 31");cfg.corte=v;gcfg("Corte guardado");verBoleta()};
+$("pdf").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;$("bolres").innerHTML="";$("bolest").textContent="Leyendo la boleta…";
+ try{const buf=await f.arrayBuffer();const L=await lineasPdf(buf);const b=leerBoleta(L);
+  if(!b.diario&&!b.ing.length){$("bolest").textContent="No encontré los datos de un comprobante de pago en ese PDF. Si es una foto escaneada, no se puede leer el texto.";return}
+  bol=b;$("bolest").textContent=`Boleta leída: ${b.ing.length} rubros de extras e incapacidad, ${b.det.length} líneas de detalle por fecha.`;verBoleta()}
+ catch(err){$("bolest").textContent="No se pudo leer el PDF: "+(err&&err.message||err)}
+ e.target.value=""});
+aj();limpiar();lista();conectar();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
