@@ -85,6 +85,12 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .hint{font-size:13px;color:var(--acc);margin-top:4px;min-height:1em}
 .empty{color:var(--mut);padding:16px 0;text-align:center}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.lock{border:1px dashed var(--mut);border-radius:14px;padding:14px;margin-top:6px}
+.lk-t{font-weight:700;margin:0 0 6px}
+.lk-ol{padding-left:20px;margin:6px 0}
+.lk-id{display:flex;gap:10px;align-items:center;margin:8px 0 10px}
+.lk-id span{font:700 22px/1.2 ui-monospace,monospace;letter-spacing:.08em;padding:8px 12px;border-radius:10px;background:light-dark(#fff,#2a2724)}
+#lk-cod{text-transform:uppercase;font:600 18px ui-monospace,monospace;letter-spacing:.06em}
 </style>
 <script>(()=>{let t="dark";try{t=localStorage.getItem("misx-tema")||"dark"}catch(e){}document.documentElement.dataset.theme=t;try{window.AndroidApp&&AndroidApp.tema&&AndroidApp.tema(t==="dark")}catch(e){}})();
 function misxTema(){const n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("misx-tema",n)}catch(e){}try{window.AndroidApp&&AndroidApp.tema&&AndroidApp.tema(n==="dark")}catch(e){}misxBtn()}
@@ -195,6 +201,19 @@ function misxBtn(){const m=document.querySelector('meta[name="theme-color"]');if
 
 <section class="pan" style="margin-top:16px" aria-labelledby="t-bol">
 <h2 id="t-bol">Revisar boleta de pago</h2>
+<div id="candado" class="lock">
+<p class="lk-t">🔒 Esta parte se activa con un código</p>
+<p class="note">Para activar la revisión de la boleta en este teléfono:</p>
+<ol class="note lk-ol">
+<li>Haga un SINPE Móvil al <b id="lk-num"></b> por <b id="lk-precio" style="white-space:nowrap"></b>.</li>
+<li>Envíe el comprobante por WhatsApp a ese mismo número, junto con el código de este teléfono (no es su número de celular):</li>
+</ol>
+<div class="lk-id"><span id="lk-id">…</span><button class="btn sec" type="button" id="lk-copiar">Copiar</button></div>
+<p class="note">Le enviarán un código que solo funciona en este teléfono. Escríbalo aquí:</p>
+<div class="row"><div><input id="lk-cod" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"></div><div><button class="btn pri" type="button" id="lk-ok" style="width:100%">Activar</button></div></div>
+<p class="note" id="lk-msg"></p>
+</div>
+<div id="bolcont" hidden>
 <p class="note">Adjunte el PDF de su comprobante de pago. Se lee aquí mismo en su teléfono: no se sube ni se guarda en ningún lado. La aplicación revisa las tarifas, el detalle de extras por fecha y lo compara con los días que usted anotó.</p>
 <label class="btn pri" for="pdf" style="display:inline-flex;align-items:center;cursor:pointer">Adjuntar boleta (PDF)</label>
 <input type="file" id="pdf" accept="application/pdf,.pdf" style="position:absolute;width:1px;height:1px;opacity:0">
@@ -202,6 +221,8 @@ function misxBtn(){const m=document.querySelector('meta[name="theme-color"]');if
 <p class="note">Lo trabajado hasta ese día se paga a fin de ese mes; lo de después, en la boleta del mes siguiente. Si su corte es otro día, cámbielo aquí.</p>
 <p class="note" id="bolest" style="margin-top:8px"></p>
 <div id="bolres"></div>
+<p class="note" id="lk-admin" hidden style="margin-top:14px">✅ Activada en este teléfono. <button class="btn sec" type="button" id="lk-quitar" style="padding:6px 10px;font-size:13px">Quitar activación</button></p>
+</div>
 </section>
 
 <details class="pan" style="margin-top:16px">
@@ -486,6 +507,30 @@ $("pdf").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)ret
  e.target.value=""});
 aj();limpiar();lista();conectar();
 }
+</script>
+<script>
+(()=>{const SINPE_NUM="8517-8422";const PRECIO="₡2\u00a0000";
+const SECRET="f56f379ded6d3c6a8fb61cb76dc3e4e28be16ddca7d2351a96216b0810ff03d7";const A="0123456789ABCDEFGHJKMNPQRSTVWXYZ";const KEY="misxg-activacion";const KID="misx-dispositivo";
+const $=i=>document.getElementById(i);
+const b32=bytes=>{let bits=0,v=0,o="";for(const x of bytes){v=(v<<8)|x;bits+=8;while(bits>=5){o+=A[(v>>>(bits-5))&31];bits-=5}}return o};
+const fmt=c=>c.slice(0,4)+"-"+c.slice(4,8);
+const norm=c=>(c||"").toUpperCase().replace(/O/g,"0").replace(/[IL]/g,"1").replace(/U/g,"V").replace(/[^0-9A-Z]/g,"");
+function idDisp(){let a="";try{if(window.AndroidApp&&AndroidApp.idDispositivo)a=AndroidApp.idDispositivo()}catch(e){}
+ if(a){return fmt(norm(a).padEnd(8,"0").slice(-8))}
+ let v=localStorage.getItem(KID);if(!v){const r=crypto.getRandomValues(new Uint8Array(5));v=fmt(b32(r));localStorage.setItem(KID,v)}return v}
+async function codigo(id){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(SECRET),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+ const s=new Uint8Array(await crypto.subtle.sign("HMAC",k,new TextEncoder().encode("MISXG1|"+norm(id))));return b32(s.slice(0,5))}
+const ID=idDisp();
+function abrir(){$("candado").hidden=true;$("bolcont").hidden=false}
+async function probar(c,silencio){const ok=norm(c)===await codigo(ID);if(ok){localStorage.setItem(KEY,norm(c));abrir();if(!silencio)$("lk-msg").textContent=""}else if(!silencio){$("lk-msg").textContent="Ese código no corresponde a este teléfono. Revise que lo escribió bien."}return ok}
+$("lk-id").textContent=ID;$("lk-num").textContent=SINPE_NUM||"[número de SINPE]";$("lk-precio").textContent=PRECIO||"[monto]";
+$("lk-copiar").onclick=()=>{const t="Hola, le envío el comprobante del SINPE para activar Mis extras. Código de mi teléfono: "+ID;if(window.AndroidApp){AndroidApp.copiar(t)}else{navigator.clipboard.writeText(t).catch(()=>{})}$("lk-msg").textContent="Copiado. Péguelo en WhatsApp junto con el comprobante."};
+$("lk-ok").onclick=()=>probar($("lk-cod").value,false);
+{let n=0,t;$("t-bol").addEventListener("click",()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,2000);if(n>=5&&!$("bolcont").hidden){n=0;$("lk-admin").hidden=false;$("lk-admin").scrollIntoView({block:"center"})}})}
+$("lk-quitar").onclick=()=>{const q=$("lk-quitar");if(q.dataset.c!=="1"){q.dataset.c="1";q.textContent="Toque otra vez para quitarla";clearTimeout(q._t);q._t=setTimeout(()=>{q.dataset.c="";q.textContent="Quitar activación"},5000);return}
+q.dataset.c="";q.textContent="Quitar activación";localStorage.removeItem(KEY);$("lk-cod").value="";$("lk-msg").textContent="Activación quitada. Para volver a activarla, escriba el código.";$("lk-admin").hidden=true;$("bolcont").hidden=true;$("candado").hidden=false;$("candado").scrollIntoView({block:"center"})};
+const g=localStorage.getItem(KEY);if(g)probar(g,true);
+})();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
